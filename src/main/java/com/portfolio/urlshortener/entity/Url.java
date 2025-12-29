@@ -1,8 +1,8 @@
 package com.portfolio.urlshortener.entity;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Entity
 @Table(name = "urls")
@@ -30,7 +30,8 @@ public class Url {
     @Column(name = "is_active")
     private Boolean isActive = true;
 
-    public Url() {}
+    public Url() {
+    }
 
     public Url(Long id, String originalUrl, String shortCode, LocalDateTime createdAt,
                LocalDateTime expiresAt, Long clickCount, Boolean isActive) {
@@ -39,8 +40,12 @@ public class Url {
         this.shortCode = shortCode;
         this.createdAt = createdAt;
         this.expiresAt = expiresAt;
-        this.clickCount = clickCount;
-        this.isActive = isActive;
+        this.clickCount = clickCount != null ? clickCount : 0L;
+        this.isActive = isActive != null ? isActive : true;
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     @PrePersist
@@ -52,30 +57,93 @@ public class Url {
         this.clickCount++;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getOriginalUrl() { return originalUrl; }
-    public void setOriginalUrl(String originalUrl) { this.originalUrl = originalUrl; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getShortCode() { return shortCode; }
-    public void setShortCode(String shortCode) { this.shortCode = shortCode; }
+    public String getOriginalUrl() {
+        return originalUrl;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public void setOriginalUrl(String originalUrl) {
+        this.originalUrl = originalUrl;
+    }
 
-    public LocalDateTime getExpiresAt() { return expiresAt; }
-    public void setExpiresAt(LocalDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public String getShortCode() {
+        return shortCode;
+    }
 
-    public Long getClickCount() { return clickCount; }
-    public void setClickCount(Long clickCount) { this.clickCount = clickCount; }
+    public void setShortCode(String shortCode) {
+        this.shortCode = shortCode;
+    }
 
-    public Boolean getIsActive() { return isActive; }
-    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-    // Builder
-    public static Builder builder() { return new Builder(); }
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(LocalDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+
+    public Long getClickCount() {
+        return clickCount;
+    }
+
+    public void setClickCount(Long clickCount) {
+        this.clickCount = clickCount;
+    }
+
+    public Boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Boolean isActive) {
+        this.isActive = isActive;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Url url = (Url) o;
+        return Objects.equals(id, url.id) &&
+                Objects.equals(originalUrl, url.originalUrl) &&
+                Objects.equals(shortCode, url.shortCode) &&
+                Objects.equals(createdAt, url.createdAt) &&
+                Objects.equals(expiresAt, url.expiresAt) &&
+                Objects.equals(clickCount, url.clickCount) &&
+                Objects.equals(isActive, url.isActive);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, originalUrl, shortCode, createdAt, expiresAt, clickCount, isActive);
+    }
+
+    @Override
+    public String toString() {
+        return "Url{" +
+                "id=" + id +
+                ", originalUrl='" + originalUrl + '\'' +
+                ", shortCode='" + shortCode + '\'' +
+                ", createdAt=" + createdAt +
+                ", expiresAt=" + expiresAt +
+                ", clickCount=" + clickCount +
+                ", isActive=" + isActive +
+                '}';
+    }
 
     public static class Builder {
         private Long id;
@@ -86,13 +154,40 @@ public class Url {
         private Long clickCount = 0L;
         private Boolean isActive = true;
 
-        public Builder id(Long id) { this.id = id; return this; }
-        public Builder originalUrl(String originalUrl) { this.originalUrl = originalUrl; return this; }
-        public Builder shortCode(String shortCode) { this.shortCode = shortCode; return this; }
-        public Builder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
-        public Builder expiresAt(LocalDateTime expiresAt) { this.expiresAt = expiresAt; return this; }
-        public Builder clickCount(Long clickCount) { this.clickCount = clickCount; return this; }
-        public Builder isActive(Boolean isActive) { this.isActive = isActive; return this; }
+        public Builder id(Long id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder originalUrl(String originalUrl) {
+            this.originalUrl = originalUrl;
+            return this;
+        }
+
+        public Builder shortCode(String shortCode) {
+            this.shortCode = shortCode;
+            return this;
+        }
+
+        public Builder createdAt(LocalDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        public Builder expiresAt(LocalDateTime expiresAt) {
+            this.expiresAt = expiresAt;
+            return this;
+        }
+
+        public Builder clickCount(Long clickCount) {
+            this.clickCount = clickCount;
+            return this;
+        }
+
+        public Builder isActive(Boolean isActive) {
+            this.isActive = isActive;
+            return this;
+        }
 
         public Url build() {
             return new Url(id, originalUrl, shortCode, createdAt, expiresAt, clickCount, isActive);
